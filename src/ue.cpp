@@ -31,15 +31,19 @@ static nr::ue::UeConfig *g_refConfig = nullptr;
 static ConcurrentMap<std::string, nr::ue::UserEquipment *> g_ueMap{};
 static app::CliResponseTask *g_cliRespTask = nullptr;
 
-static struct Options
-{
-    std::string configFile{};
-    bool noRoutingConfigs{};
-    bool disableCmd{};
-    std::string imsi{};
-    int count{};
-    int tempo{};
-} g_options{};
+// static struct Options
+// {
+//     std::string configFile{};
+//     bool noRoutingConfigs{};
+//     bool disableCmd{};
+//     std::string imsi{};
+//     int count{};
+//     int tempo{};
+// } g_options{};
+
+#include "ue/ue_options.hpp"
+
+Options g_options{};
 
 struct NwUeControllerCmd : NtsMessage
 {
