@@ -28,11 +28,15 @@ static nr::gnb::GnbConfig *g_refConfig = nullptr;
 static std::unordered_map<std::string, nr::gnb::GNodeB *> g_gnbMap{};
 static app::CliResponseTask *g_cliRespTask = nullptr;
 
-static struct Options
-{
-    std::string configFile{};
-    bool disableCmd{};
-} g_options{};
+// static struct Options
+// {
+//     std::string configFile{};
+//     bool disableCmd{};
+// } g_options{};
+
+#include "gnb/gnb_options.hpp"
+
+Options g_options{};
 
 static nr::gnb::GnbConfig *ReadConfigYaml()
 {

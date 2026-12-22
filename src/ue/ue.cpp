@@ -13,6 +13,10 @@
 #include "rls/task.hpp"
 #include "rrc/task.hpp"
 
+#include "ue/ue_options.hpp"
+#include <fstream>
+#include <filesystem>
+
 namespace nr::ue
 {
 
@@ -22,7 +26,23 @@ UserEquipment::UserEquipment(UeConfig *config, app::IUeController *ueController,
     auto *base = new TaskBase();
     base->ue = this;
     base->config = config;
-    base->logBase = new LogBase("logs/ue-" + config->getNodeName() + ".log");
+    
+    std::filesystem::path configFile(g_options.configFile);
+    std::string logFile = configFile.stem().string();
+
+    std::filesystem::path sourceFile(__FILE__);
+    std::filesystem::path projectDir = sourceFile.parent_path().parent_path().parent_path();
+    std::string logPath = (projectDir / "logs" / (logFile + ".log")).string();
+
+    base->logBase = new LogBase(logPath);
+
+    std::ofstream ofs(logPath, std::ios::app);
+    ofs << "\n" << cons::Name << "\n";
+    ofs << std::flush;
+    ofs.close();
+
+    // base->logBase = new LogBase("logs/ue-" + config->getNodeName() + ".log");
+
     base->ueController = ueController;
     base->nodeListener = nodeListener;
     base->cliCallbackTask = cliCallbackTask;
